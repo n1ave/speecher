@@ -1,0 +1,15 @@
+{
+  "name": "speecher",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chrome extension: read selected text aloud with Piper neural voices, running locally.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test:engine": "node scripts/test-engine.mjs"
+  },
+  "devDependencies": {
+    "@diffusionstudio/piper-wasm": "1.0.0",
+    "onnxruntime-web": "1.22.0"
+  }
+}

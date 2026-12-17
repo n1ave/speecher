@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build output: WASM runtimes copied in by `npm run build` (about 30 MB)
+extension/vendor/
+
+# Local copy of Piper's voices.json, used if the build can't reach Hugging Face
+scripts/voices.cache.json
+
+# Packaged extension builds
+*.zip
+*.crx
+*.pem
+
+# Logs
+npm-debug.log*
+*.log
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Local environment
+.env
+.env.*

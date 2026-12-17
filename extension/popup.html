@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Speecher</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon32.png" alt="" width="22" height="22">
+    <h1>Speecher</h1>
+    <span class="status" id="status"></span>
+  </header>
+
+  <main>
+    <label class="field">
+      <span>Language</span>
+      <select id="lang"></select>
+    </label>
+
+    <label class="field">
+      <span>Voice</span>
+      <select id="voice"></select>
+      <small id="voiceNote" class="note"></small>
+    </label>
+
+    <label class="field" id="speakerField" hidden>
+      <span>Speaker</span>
+      <select id="speaker"></select>
+    </label>
+
+    <div class="field">
+      <div class="row">
+        <span>Speed</span>
+        <output id="speedOut" for="speed">1.00×</output>
+      </div>
+      <input type="range" id="speed" min="0.5" max="2.5" step="0.05" value="1" aria-label="Speed">
+      <div class="ticks"><span>Slower</span><button type="button" class="link" id="speedReset">Reset</button><span>Faster</span></div>
+    </div>
+
+    <div class="field">
+      <span>Highlight while reading</span>
+      <div class="segmented" role="radiogroup" id="highlight">
+        <button type="button" role="radio" data-value="off">Off</button>
+        <button type="button" role="radio" data-value="sentence">Sentence</button>
+        <button type="button" role="radio" data-value="word">Word</button>
+      </div>
+    </div>
+
+    <button type="button" id="preview" class="primary">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+      <span id="previewLabel">Preview voice</span>
+    </button>
+  </main>
+
+  <footer>
+    <div class="row">
+      <span>Read selection</span>
+      <span><kbd id="shortcut">Alt+Shift+R</kbd> <button type="button" class="link" id="shortcuts">Change</button></span>
+    </div>
+    <div class="row">
+      <span id="storage">Downloaded voices: …</span>
+      <button type="button" class="link" id="manage">Manage</button>
+    </div>
+    <ul id="downloads" hidden></ul>
+  </footer>
+
+  <script src="voices.js"></script>
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

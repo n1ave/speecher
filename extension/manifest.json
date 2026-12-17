@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Speecher — Piper Read Aloud",
+  "short_name": "Speecher",
+  "version": "0.1.0",
+  "description": "Select text and press a shortcut to hear it read in a natural Piper voice. Runs entirely on your computer.",
+  "minimum_chrome_version": "116",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "Speecher settings",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["offscreen", "storage", "unlimitedStorage", "contextMenus", "scripting", "activeTab"],
+  "host_permissions": ["https://huggingface.co/*", "https://*.hf.co/*", "https://*.huggingface.co/*"],
+  "content_scripts": [{
+    "matches": ["<all_urls>"],
+    "js": ["shared.js", "content.js"],
+    "all_frames": true,
+    "run_at": "document_idle"
+  }],
+  "commands": {
+    "read-selection": {
+      "suggested_key": { "default": "Alt+Shift+R", "mac": "Alt+Shift+R" },
+      "description": "Read the selected text (or pause/resume if nothing is selected)"
+    },
+    "toggle-pause": {
+      "suggested_key": { "default": "Alt+Shift+P", "mac": "Alt+Shift+P" },
+      "description": "Pause / resume reading"
+    },
+    "stop-reading": {
+      "suggested_key": { "default": "Alt+Shift+X", "mac": "Alt+Shift+X" },
+      "description": "Stop reading"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "cross_origin_embedder_policy": { "value": "require-corp" },
+  "cross_origin_opener_policy": { "value": "same-origin" }
+}
