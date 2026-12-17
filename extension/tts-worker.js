@@ -17,34 +17,48 @@ ort.env.wasm.numThreads = self.crossOriginIsolated
 
 // ---------------------------------------------------------------- phonemizer
 
-let phonemizerPromise = null;
-let phonemizerOut = [];
-let phonemizerErr = [];
+// espeak-ng keeps global state that corrupts when one WASM instance runs main()
+// many times (it crashes after ~60 calls with "memory access out of bounds").
+// So every call gets a fresh instance. The compiled module and the 18 MB
+// espeak data are fetched once and shared, so a new instance costs ~20 ms.
+let phonemizerAssets = null;
 
-function getPhonemizer() {
-  phonemizerPromise ??= createPiperPhonemize({
-    print: (line) => phonemizerOut.push(line),
-    printErr: (line) => phonemizerErr.push(line),
-    noInitialRun: true,
-    locateFile: (file) => VENDOR + file,
-  });
-  return phonemizerPromise;
+function getPhonemizerAssets() {
+  phonemizerAssets ??= (async () => {
+    const [wasmModule, data] = await Promise.all([
+      WebAssembly.compileStreaming(fetch(VENDOR + 'piper_phonemize.wasm')),
+      fetch(VENDOR + 'piper_phonemize.data').then((r) => r.arrayBuffer()),
+    ]);
+    return { wasmModule, data };
+  })();
+  phonemizerAssets.catch(() => { phonemizerAssets = null; });
+  return phonemizerAssets;
 }
 
 /** Returns a list of phoneme strings (one entry per IPA symbol) for each sentence espeak finds. */
 async function phonemize(text, espeakVoice) {
-  const mod = await getPhonemizer();
-  phonemizerOut = [];
-  phonemizerErr = [];
+  const { wasmModule, data } = await getPhonemizerAssets();
+  const out = [];
+  const errors = [];
+  const mod = await createPiperPhonemize({
+    print: (line) => out.push(line),
+    printErr: (line) => errors.push(line),
+    noInitialRun: true,
+    getPreloadedPackage: () => data,
+    instantiateWasm: (imports, done) => {
+      WebAssembly.instantiate(wasmModule, imports).then((instance) => done(instance, wasmModule));
+      return {};
+    },
+  });
   mod.callMain([
     '-l', espeakVoice,
     '--input', JSON.stringify([{ text }]),
     '--espeak_data', '/espeak-ng-data',
   ]);
-  if (!phonemizerOut.length) {
-    throw new Error('Phonemizer produced no output' + (phonemizerErr.length ? ': ' + phonemizerErr.join(' ') : ''));
+  if (!out.length) {
+    throw new Error('Phonemizer produced no output' + (errors.length ? ': ' + errors.join(' ') : ''));
   }
-  return phonemizerOut.map((line) => JSON.parse(line).phonemes);
+  return out.map((line) => JSON.parse(line).phonemes);
 }
 
 // ---------------------------------------------------------------- voices
@@ -200,7 +214,7 @@ self.onmessage = async ({ data: msg }) => {
       const result = await synth(msg);
       self.postMessage({ id: msg.id, ok: true, ...result }, [result.pcm.buffer]);
     } else if (msg.type === 'warmup') {
-      await getPhonemizer();
+      await getPhonemizerAssets();
       self.postMessage({ id: msg.id, ok: true });
     }
   } catch (e) {
