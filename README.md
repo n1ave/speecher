@@ -13,8 +13,19 @@ npm install
 npm run build        # copies the WASM runtimes into extension/vendor, builds the voice list and icons
 ```
 
-Then in Chrome open `chrome://extensions`, turn on **Developer mode**, click
-**Load unpacked**, and pick the `extension/` folder.
+Then load it into Chrome. Speecher isn't on the Chrome Web Store, so you install it
+from the folder with **Load unpacked**:
+
+1. Open `chrome://extensions` in Chrome.
+2. Turn on **Developer mode** (the switch in the top-right corner).
+3. Click **Load unpacked** (top-left, appears once Developer mode is on).
+4. In the folder picker, select the **`extension`** folder inside this project
+   (`speecher/extension/`, the one containing `manifest.json`), not the project root.
+5. Speecher appears in the list. Pin it from the puzzle-piece menu in the toolbar
+   to keep the settings icon visible.
+
+After you change the code or run `npm run build` again, click the reload icon on
+Speecher's card in `chrome://extensions` to pick up the changes.
 
 ## Use
 
