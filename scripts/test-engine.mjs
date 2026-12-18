@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 n1ave. Part of Speecher; see LICENSE and THIRD_PARTY_NOTICES.md.
 // Runs extension/tts-worker.js under Node with minimal browser shims, using a
 // real Piper voice, to check phonemization, synthesis and word weights.
 // Usage: node scripts/test-engine.mjs [voiceKey]

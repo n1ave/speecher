@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 n1ave. Part of Speecher; see LICENSE and THIRD_PARTY_NOTICES.md.
 // Content script: captures the selection, shows the mini player (top frame
 // only) and highlights the sentence/word being read.
 (() => {

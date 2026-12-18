@@ -8,6 +8,7 @@ extension/vendor/
 scripts/voices.cache.json
 
 # Packaged extension builds
+dist/
 *.zip
 *.crx
 *.pem

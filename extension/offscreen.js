@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 n1ave. Part of Speecher; see LICENSE and THIRD_PARTY_NOTICES.md.
 // Offscreen document: owns the TTS worker and the AudioContext.
 // Synthesises chunks a few ahead of playback, plays them back-to-back without
 // gaps, and reports state + word timings to the page that asked for speech.

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 n1ave. Part of Speecher; see LICENSE and THIRD_PARTY_NOTICES.md.
 // Classic worker: runs Piper (espeak-ng phonemizer + VITS model via ONNX Runtime).
 // Messages in:  {id, type:'load', voice}                     -> {id, ok}
 //               {id, type:'synth', voice, text, speaker, lengthScale}

@@ -6,10 +6,17 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
+    "package": "node scripts/build.mjs && node scripts/package.mjs",
     "test:engine": "node scripts/test-engine.mjs"
   },
   "devDependencies": {
     "@diffusionstudio/piper-wasm": "1.0.0",
     "onnxruntime-web": "1.22.0"
+  },
+  "license": "GPL-3.0-or-later",
+  "author": "n1ave",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/n1ave/speecher.git"
   }
 }

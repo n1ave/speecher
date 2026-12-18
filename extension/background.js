@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 n1ave. Part of Speecher; see LICENSE and THIRD_PARTY_NOTICES.md.
 // Service worker: routes shortcuts, the context menu and page/popup requests
 // to the offscreen audio engine, and relays its events back to the page.
 importScripts('voices.js', 'shared.js');

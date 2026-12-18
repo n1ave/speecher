@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Speecher</title>
+  <link rel="stylesheet" href="about.css">
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icons/icon48.png" alt="" width="40" height="40">
+      <div>
+        <h1>Speecher</h1>
+        <p class="sub">Version <span id="version"></span> · Free software under the GNU GPL v3 or later</p>
+      </div>
+    </header>
+
+    <nav aria-label="On this page">
+      <a href="#disclaimer">Disclaimer</a>
+      <a href="#terms">Terms of use</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#libraries">Libraries &amp; licences</a>
+      <a href="#voices">Voices</a>
+    </nav>
+
+    <section id="disclaimer">
+      <h2>Disclaimer</h2>
+      <p>Speecher is an independent project. It is <strong>not affiliated with, endorsed by or
+        sponsored by</strong> the Piper project, Rhasspy, the Open Home Foundation, Hugging Face,
+        Microsoft, the eSpeak NG project or Google. Their names are used only to describe what the
+        software uses and works with.</p>
+      <p>Speecher is provided <strong>“as is”, without warranty of any kind</strong>, express or
+        implied, including the implied warranties of merchantability and fitness for a particular
+        purpose. See sections 15 and 16 of the
+        <a href="vendor/LICENSES/LICENSE-GPL-3.0.txt">GNU General Public License</a>.</p>
+      <p>Synthetic speech can mispronounce words, names, numbers and abbreviations, skip text it
+        can't read, and word highlighting is an estimate. <strong>Don't rely on Speecher where a
+        mistake could cause harm</strong>, for example medical, legal, financial or safety-critical
+        information, and don't use it as your only way to access important content.</p>
+    </section>
+
+    <section id="terms">
+      <h2>Terms of use</h2>
+      <p>By installing or using Speecher you agree to these terms.</p>
+      <ol>
+        <li><strong>Licence.</strong> Speecher's software is licensed under the
+          <a href="vendor/LICENSES/LICENSE-GPL-3.0.txt">GNU General Public License, version 3 or
+          later</a>. You may use, study, share and modify it under that licence. Nothing in these
+          terms limits your rights under the GPL.</li>
+        <li><strong>Your content.</strong> You are responsible for the text you have read aloud,
+          and for having the right to access it. Speecher reads text on your own device. It does not
+          give you any rights to that content.</li>
+        <li><strong>Voices.</strong> Voice models are downloaded from a third party (Hugging Face) and
+          each has its own licence, set by its authors and training data. Some voices forbid
+          commercial use or require attribution. If you use generated audio beyond personal
+          listening, for example by recording, publishing or selling it, you are responsible for
+          following that voice's licence.</li>
+        <li><strong>Acceptable use.</strong> Don't use Speecher, or audio it produces, to impersonate
+          real people, deceive or defraud anyone, harass anyone, or break any law.</li>
+        <li><strong>Third-party services.</strong> Downloading voices is subject to Hugging Face's own
+          terms and availability. Speecher can't guarantee that any voice will remain available.</li>
+        <li><strong>No warranty; limitation of liability.</strong> To the extent permitted by law,
+          Speecher is provided without warranty and its authors are not liable for any damages
+          arising from its use, as set out in sections 15–17 of the GPL.</li>
+        <li><strong>Changes.</strong> These terms may be updated in new versions of Speecher. The
+          version shipped with your copy is the one that applies to it.</li>
+      </ol>
+    </section>
+
+    <section id="privacy">
+      <h2>Privacy</h2>
+      <ul>
+        <li>Text you select is turned into speech <strong>entirely on your device</strong>. It is never
+          sent to any server.</li>
+        <li>Speecher has no accounts, no analytics, no tracking and no ads.</li>
+        <li>Your settings (voice, speed, highlighting) are stored with Chrome's sync storage, so Chrome
+          may sync them between your devices if you have Chrome sync turned on.</li>
+        <li>The only network requests Speecher makes are to download a voice the first time you use
+          it, from <code>huggingface.co</code>. Hugging Face can see your IP address and which voice
+          file you downloaded. Downloaded voices are stored in the extension's local storage until you
+          delete them from the settings popup or remove the extension.</li>
+      </ul>
+    </section>
+
+    <section id="libraries">
+      <h2>Libraries &amp; licences</h2>
+      <p>Speecher includes the following open-source software. Each component stays under its own
+        licence. The licence texts ship with the extension and are linked below.</p>
+      <table>
+        <thead><tr><th>Component</th><th>Used for</th><th>Licence</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><a href="https://github.com/rhasspy/espeak-ng">eSpeak NG</a> (rhasspy fork)</td>
+            <td>Converting text into phonemes (speech sounds), in <code>piper_phonemize.wasm</code> / <code>.data</code></td>
+            <td><a href="vendor/LICENSES/LICENSE-GPL-3.0.txt">GPL-3.0-or-later</a>;
+                Unicode data: <a href="vendor/LICENSES/espeak-ng-COPYING.UCD.txt">Unicode licence</a></td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/rhasspy/piper-phonemize">piper-phonemize</a></td>
+            <td>Piper's phonemizer front end, in <code>piper_phonemize.wasm</code></td>
+            <td><a href="vendor/LICENSES/piper-phonemize-LICENSE.txt">MIT</a> © 2023 Michael Hansen</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/nlohmann/json">nlohmann/json</a></td>
+            <td>JSON handling inside the phonemizer</td>
+            <td><a href="vendor/LICENSES/nlohmann-json-LICENSE.txt">MIT</a> © Niels Lohmann</td>
+          </tr>
+          <tr>
+            <td><a href="https://www.npmjs.com/package/@diffusionstudio/piper-wasm">@diffusionstudio/piper-wasm</a> 1.0.0</td>
+            <td>The WebAssembly build of the three components above</td>
+            <td>MIT (declared in its package metadata)</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime Web</a> 1.22.0</td>
+            <td>Running the Piper voice models</td>
+            <td><a href="vendor/LICENSES/onnxruntime-LICENSE.txt">MIT</a> © Microsoft Corporation;
+                <a href="vendor/LICENSES/onnxruntime-ThirdPartyNotices.txt">third-party notices</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Full details: <a href="vendor/LICENSES/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>.
+        Source code for Speecher and information on obtaining the source of the bundled components:
+        <a href="https://github.com/n1ave/speecher">github.com/n1ave/speecher</a>.</p>
+    </section>
+
+    <section id="voices">
+      <h2>Voices</h2>
+      <p>Voices are neural voice models from the <a href="https://github.com/rhasspy/piper">Piper</a>
+        project, downloaded on demand from
+        <a href="https://huggingface.co/rhasspy/piper-voices">rhasspy/piper-voices</a>. They are not
+        part of Speecher and are not covered by its licence. Each voice's licence and the dataset it
+        was trained on are listed in its <code>MODEL_CARD</code> file in that repository.</p>
+      <p id="currentVoice"></p>
+    </section>
+
+    <footer>
+      <p>Speecher — Copyright © 2026 n1ave. This program comes with ABSOLUTELY NO WARRANTY. It is free
+        software, and you are welcome to redistribute it under the terms of the GNU General Public
+        License version 3 or later.</p>
+    </footer>
+  </main>
+  <script src="voices.js"></script>
+  <script src="shared.js"></script>
+  <script src="about.js"></script>
+</body>
+</html>

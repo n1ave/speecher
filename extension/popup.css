@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
 :root {
   --bg: #ffffff; --fg: #1f2330; --muted: #6b7083; --line: #e7e8ef; --field: #f5f6fa;
   --accent: #4f46e5; --accent-fg: #fff; --accent-soft: rgba(79, 70, 229, 0.12);
@@ -61,3 +62,4 @@ kbd {
 #downloads li { display: flex; justify-content: space-between; gap: 8px; color: var(--fg); }
 #downloads li span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #downloads .empty { color: var(--muted); }
+footer .about { padding-top: 6px; border-top: 1px solid var(--line); }

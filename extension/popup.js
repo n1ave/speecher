@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 n1ave. Part of Speecher; see LICENSE and THIRD_PARTY_NOTICES.md.
 // Settings popup.
 const VOICES = globalThis.PIPER_VOICES;
 const CACHE_NAME = 'piper-voices-v1';
@@ -191,6 +193,8 @@ async function init() {
   };
 
   $('shortcuts').onclick = () => chrome.tabs.create({ url: 'chrome://extensions/shortcuts' });
+  $('about').onclick = () => chrome.tabs.create({ url: chrome.runtime.getURL('about.html') });
+  $('version').textContent = `v${chrome.runtime.getManifest().version}`;
   $('manage').onclick = () => {
     const ul = $('downloads');
     ul.hidden = !ul.hidden;
